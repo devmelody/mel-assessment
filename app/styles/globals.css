@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #018141;
+  --primary-light: #eefff6;
+  --text: #1e2939;
+  --body-text: #4a5565;
+  --text-light: #6a7282;
+  --surface-light: #f3f4f6;
+  --surface: #f9fafb;
+  --placeholder: #a8aeb7;
+  --surface-darker: #4a5565;
+  --surface-dark: #6e7784;
+  --facebook: #155dfc;
+  --google: #1e2939;
+  --danger: #e7000b;
+  --danger-darker: #c2000a;
+  --surface-danger: #fff9f9;
+  --surface-danger-dark: #ffe2e2;
+  --border-default: #e5e7eb;
+  --border-text: #d1d5dc;
+  --surface-info: #eff6ff;
+  --info-dark: #1c398e;
+  --info-light: #193cb8;
+  --success: #016630;
+  --surface-success: #f0fdf4;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-text: var(--text);
+  --color-body-text: var(--body-text);
+  --color-text-light: var(--text-light);
+  --color-surface-light: color-mix(
+    in oklab,
+    var(--surface-light) 99%,
+    var(--primary) 2%
+  );
+  --color-surface: color-mix(in oklab, var(--surface) 99%, var(--primary) 2%);
+  --color-placeholder: var(--placeholder);
+  --color-surface-darker: var(--surface-darker);
+  --color-surface-dark: var(--surface-dark);
+  --color-facebook: var(--facebook);
+  --color-google: var(--google);
+  --color-danger: var(--danger);
+  --color-surface-danger: var(--surface-danger);
+  --color-surface-danger-dark: var(--surface-danger-dark);
+  --color-border-default: var(--border-default);
+  --color-surface-info: var(--surface-info);
+  --color-info-dark: var(--info-dark);
+  --color-info-light: var(--info-light);
+  --color-danger-darker: var(--danger-darker);
+  --color-border-text: var(--border-text);
+  --color-surface-success: var(--surface-success);
+  --color-success: var(--success);
+}
+
+@layer base {
+  h1 {
+    @apply text-4xl md:text-6xl  tracking-[-1.5] md:tracking-[-1.8];
+  }
+
+  h2 {
+    @apply text-2xl md:text-4xl;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply text-text font-medium;
+  }
+
+  body,
+  p {
+    @apply text-body-text leading-6.5;
+  }
+
+  * {
+    @apply focus:outline-primary/90;
+  }
+
+  input::placeholder {
+    @apply text-placeholder;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    background: transparent;
+  }
+
+  input[type="range"]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 8px;
+
+    border-radius: 4px;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: -10px;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: var(--primary);
+    cursor: pointer;
+  }
+
+  input[type="range"]:disabled::-webkit-slider-thumb {
+    background: var(--placeholder);
+    cursor: not-allowed;
+  }
+
+  input[type="range"]::-moz-range-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+
+    border: none;
+  }
+
+  /* Firefox Thumb */
+  input[type="range"]::-moz-range-thumb {
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: var(--primary);
+    cursor: pointer;
+  }
+
+  ::view-transition-old(*) {
+    animation: 500ms linear;
+  }
+  ::view-transition-new(*) {
+    animation: 500ms linear;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  select:-webkit-autofill,
+  select:-webkit-autofill:hover,
+  select:-webkit-autofill:focus {
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: inherit;
+    -webkit-box-shadow: 0 0 0px 1000px white inset;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  .gray-surface-autofill input:-webkit-autofill,
+  .gray-surface-autofill input:-webkit-autofill:hover,
+  .gray-surface-autofill input:-webkit-autofill:focus,
+  .gray-surface-autofill textarea:-webkit-autofill,
+  .gray-surface-autofill textarea:-webkit-autofill:hover,
+  .gray-surface-autofill textarea:-webkit-autofill:focus,
+  .gray-surface-autofill select:-webkit-autofill,
+  .gray-surface-autofill select:-webkit-autofill:hover,
+  .gray-surface-autofill select:-webkit-autofill:focus {
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: inherit;
+    -webkit-box-shadow: 0 0 0px 1000px var(--color-surface-light) inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}

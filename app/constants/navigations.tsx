@@ -1,0 +1,96 @@
+import {
+  BedDouble,
+  Calendar,
+  ChartColumn,
+  CheckCircle,
+  Compass,
+  DollarSign,
+  Heart,
+  Home,
+  LampDesk,
+  MessageCircle,
+  MessageSquare,
+  Settings,
+  User,
+} from "lucide-react";
+
+export const appNavigation = [
+  {
+    path: "/",
+    label: "Explore",
+    icon: <Compass size={16} />,
+    locate: "customer",
+  },
+  {
+    path: "/users/wishlist",
+    label: "Wishlist",
+    icon: <Heart size={16} />,
+    locate: "customer",
+  },
+  {
+    path: "/users/my-stays",
+    label: "Stays",
+    icon: <LampDesk size={16} />,
+    locate: "customer",
+  },
+  {
+    path: "/users/messages",
+    label: "Messages",
+    icon: <MessageCircle size={16} />,
+    locate: "customer",
+  },
+  {
+    path: "/users/profile",
+    label: "Profile",
+    icon: <User size={16} />,
+    locate: "customer",
+  },
+  {
+    path: "/dashboard",
+    label: "Overview",
+    icon: <Home size={16} />,
+    locate: "host",
+  },
+  {
+    path: "/dashboard/listings",
+    label: "Listings",
+    icon: <BedDouble size={16} />,
+    locate: "host",
+  },
+  {
+    path: "/dashboard/calendar",
+    label: "Calendar",
+    icon: <Calendar size={16} />,
+    locate: "host",
+  },
+  {
+    path: "/dashboard/reservations",
+    label: "Reservations",
+    icon: <CheckCircle size={16} />,
+    locate: "host",
+  },
+  {
+    path: "/dashboard/inbox",
+    label: "Inbox",
+    icon: <MessageSquare size={16} />,
+    locate: "host",
+  },
+  {
+    path: "/dashboard/earnings",
+    label: "Earnings",
+    icon: <DollarSign size={16} />,
+    locate: "host",
+  },
+  {
+    path: "/dashboard/insights",
+    label: "Insights",
+    icon: <ChartColumn size={16} />,
+    locate: "host",
+  },
+  {
+    path: "/dashboard/settings",
+    label: "Settings",
+    icon: <Settings size={16} />,
+    locate: "host",
+  },
+];
